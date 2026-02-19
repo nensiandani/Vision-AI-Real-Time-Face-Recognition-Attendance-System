@@ -1,0 +1,253 @@
+{% extends 'adminpanel/base.html' %}
+{% load static %}
+{% block content %}
+
+{% for message in messages %}
+  <div class="alert">{{ message }}</div>
+{% endfor %}
+
+
+<style>
+ /* ========== GLOBAL ========== */
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+h1, h2, h3 {
+    margin-top: 0;
+}
+
+
+
+/* ========== MAIN CONTENT AREA ========== */
+.main {
+    margin-left: 230px;
+    padding: 35px;
+    min-height: 100vh;
+}
+
+/* ========== ALERT MESSAGE ========== */
+.alert {
+    background: #ffecec;
+    color: #782304ff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+/* ========== FORM LAYOUT (2 FIELDS SIDE BY SIDE) ========== */
+form {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+    max-width: 2000px;
+    margin-bottom: 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 🔥 2 SIDE BY SIDE */
+    gap: 14px 25px;
+}
+
+/* Inputs */
+form input[type="text"],
+form input[type="email"],
+form select {
+    padding: 9px 15px;
+    font-size: 17px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #000;
+}
+
+/* File input full width */
+form input[type="file"] {
+    grid-column: span 2;
+}
+
+/* Profile preview image */
+form img {
+    grid-column: span 2;
+    margin-top: 5px;
+    border-radius: 50%;
+}
+
+/* Submit button full width */
+form button {
+    grid-column: span 2;
+    padding: 11px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+form button:hover {
+    opacity: 0.9;
+}
+
+/* ========== USER CARDS GRID ========== */
+.user-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.user-card {
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    transition: 0.2s;
+}
+.user-card:hover {
+    transform: translateY(-3px);
+}
+
+.user-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+.user-card h4 {
+    margin: 6px 0;
+    font-size: 15px;
+}
+
+.user-card p {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+.user-card button {
+    margin-top: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.user-card button:first-child {
+    background: #3498db;
+    color: white;
+}
+
+.user-card button:last-child {
+    background: #ee9b91ff;
+    color: white;
+}
+
+
+
+</style>
+
+<h2>{% if edit_user %}Update User{% else %}Add User{% endif %}</h2>
+
+<form method="POST" enctype="multipart/form-data" style="background:#fff;padding:20px;border-radius:8px;">
+    {% csrf_token %}
+
+<input type="text" name="name" placeholder="Name"
+       value="{% if form_data.name %}{{ form_data.name }}
+              {% elif edit_user %}{{ edit_user.first_name }}
+              {% endif %}" required>
+
+              
+
+<input type="email" name="email" placeholder="Email"
+       value="{% if form_data.email %}{{ form_data.email }}
+              {% elif edit_user %}{{ edit_user.email }}
+              {% endif %}" required>
+
+             
+
+<input type="text" name="mobile" placeholder="Mobile"
+       value="{% if form_data.mobile %}{{ form_data.mobile }}
+              {% elif profile %}{{ profile.mobile }}
+              {% endif %}">
+
+<input type="text" name="roll" placeholder="Roll Number"
+       value="{% if form_data.roll %}{{ form_data.roll }}
+              {% elif profile %}{{ profile.roll }}
+              {% endif %}">
+
+<input type="text" name="faculty" placeholder="Faculty"
+       value="{% if form_data.faculty %}{{ form_data.faculty }}
+              {% elif profile %}{{ profile.faculty }}
+              {% endif %}">
+<br><br>
+<input type="text" name="department" placeholder="Department"
+       value="{% if form_data.department %}{{ form_data.department }}
+              {% elif profile %}{{ profile.department }}
+              {% endif %}">
+
+<input type="text" name="program" placeholder="Program"
+       value="{% if form_data.program %}{{ form_data.program }}
+              {% elif profile %}{{ profile.program }}
+              {% endif %}">
+
+<input type="text" name="semester" placeholder="Semester"
+       value="{% if form_data.semester %}{{ form_data.semester }}
+              {% elif profile %}{{ profile.semester }}
+              {% endif %}">
+
+<input type="text" name="division" placeholder="Division"
+       value="{% if form_data.division %}{{ form_data.division }}
+              {% elif profile %}{{ profile.division }}
+              {% endif %}">
+<br><br>
+
+
+    <input type="file" name="image">
+
+    {% if profile and profile.image %}
+        <img src="{{ profile.image.url }}" width="80" style="border-radius:50%;">
+    {% endif %}
+
+    <button type="submit">{% if edit_user %}Update{% else %}Add{% endif %}</button>
+</form>
+
+<hr>
+
+<h2>All Users</h2>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+{% for u in users %}
+<div style="border:1px solid #ddd;padding:15px;border-radius:8px;background:#fff;">
+    
+    {% if u.profile.image %}
+        <img src="{{ u.profile.image.url }}" width="60" height="60" style="border-radius:50%;">
+    {% else %}
+        <img src="{% static 'img/default-user.png' %}" width="60">
+    {% endif %}
+
+    <h4>{{ u.first_name }}</h4>
+    <p>{{ u.email }}</p>
+    <p>{{ u.profile.mobile }}</p>
+    <p>{{ u.profile.program }}</p>
+
+    <a href="{% url 'edit_user' u.id %}"><button style="background:lightblue; ">Edit</button></a>
+    <a href="{% url 'delete_user' u.id %}"><button style="background:red;color:white;">Delete</button></a>
+</div>
+{% endfor %}
+</div>
+
+{% endblock %}

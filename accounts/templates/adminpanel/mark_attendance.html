@@ -1,0 +1,69 @@
+{% extends 'adminpanel/base.html' %}
+{% block content %}
+
+<h2>Mark Attendance</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Faculty -->
+    <select name="faculty" required>
+        <option value="" disabled selected>Select Faculty</option>
+        {% for f in faculties %}
+            <option value="{{ f.name }}">{{ f.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Department -->
+    <select name="department" required>
+        <option value="" disabled selected>Select Department</option>
+        {% for d in departments %}
+            <option value="{{ d.name }}">{{ d.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Program -->
+    <select name="program" required>
+        <option value="" disabled selected>Select Program</option>
+        {% for p in programs %}
+            <option value="{{ p.name }}">{{ p.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Semester -->
+    <select name="semester" required>
+        <option value="" disabled selected>Select Semester</option>
+        {% for s in semesters %}
+            <option value="{{ s.name }}">{{ s.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Division -->
+    <select name="division" required>
+        <option value="" disabled selected>Select Division</option>
+        {% for d in divisions %}
+            <option value="{{ d.name }}">{{ d.name }}</option>
+        {% endfor %}
+    </select>
+
+    <!-- Image -->
+     <input type="file" name="image" accept="image/*" multiple onchange="previewImages(event)" required>
+
+    <br><br>
+    <div id="preview-container" style="display:flex; gap:10px; flex-wrap:wrap;"></div>
+
+    <br><br>
+
+    <button type="submit">Submit Attendance</button>
+</form>
+
+
+<script>
+function preview(event){
+    const reader = new FileReader();
+    reader.onload = () => document.getElementById('preview').src = reader.result;
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+{% endblock %}
